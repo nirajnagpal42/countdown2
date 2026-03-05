@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Countdown Timer</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      text-align: center; 
+      margin-top: 50px; 
+      background: #f0f0f0;
+    }
+    #timer { 
+      font-size: 48px; 
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>Countdown to Launch!</h1>
+  <div id="timer">Loading...</div>
+
+  <script>
+    // Set your target date here (YYYY-MM-DD HH:MM:SS)
+    const targetDate = new Date("2026-03-10 12:00:00").getTime();
+
+    const timerEl = document.getElementById("timer");
+
+    const interval = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if(distance < 0) {
+        clearInterval(interval);
+        timerEl.textContent = "Launched!";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      timerEl.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }, 1000);
+  </script>
+</body>
+</html>
