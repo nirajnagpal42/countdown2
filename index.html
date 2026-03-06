@@ -1,47 +1,111 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Countdown Timer</title>
+  <title>Launch Countdown</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <style>
-    body { 
-      font-family: Arial, sans-serif; 
-      text-align: center; 
-      margin-top: 50px; 
-      background: #f0f0f0;
+    body {
+      margin:0;
+      font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      display:flex;
+      height:100vh;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
     }
-    #timer { 
-      font-size: 48px; 
-      color: #333;
+
+    h1 {
+      font-size:28px;
+      margin-bottom:40px;
+      letter-spacing:2px;
+    }
+
+    .timer {
+      display:flex;
+      gap:20px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    .box {
+      background:#1e293b;
+      padding:20px;
+      border-radius:12px;
+      min-width:90px;
+    }
+
+    .number {
+      font-size:40px;
+      font-weight:bold;
+    }
+
+    .label {
+      font-size:12px;
+      color:#94a3b8;
+      margin-top:5px;
+      letter-spacing:1px;
     }
   </style>
 </head>
+
 <body>
-  <h1>Countdown to Launch!</h1>
-  <div id="timer">Loading...</div>
 
-  <script>
-    // Set your target date here (YYYY-MM-DD HH:MM:SS)
-    const targetDate = new Date("2026-03-10 12:00:00").getTime();
+<div>
+  <h1>🚀 Launch Countdown</h1>
 
-    const timerEl = document.getElementById("timer");
+  <div class="timer">
+    <div class="box">
+      <div id="days" class="number">0</div>
+      <div class="label">DAYS</div>
+    </div>
 
-    const interval = setInterval(() => {
-      const now = new Date().getTime();
-      const distance = targetDate - now;
+    <div class="box">
+      <div id="hours" class="number">0</div>
+      <div class="label">HOURS</div>
+    </div>
 
-      if(distance < 0) {
-        clearInterval(interval);
-        timerEl.textContent = "Launched!";
-        return;
-      }
+    <div class="box">
+      <div id="minutes" class="number">0</div>
+      <div class="label">MINUTES</div>
+    </div>
 
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    <div class="box">
+      <div id="seconds" class="number">0</div>
+      <div class="label">SECONDS</div>
+    </div>
+  </div>
 
-      timerEl.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
-    }, 1000);
-  </script>
+</div>
+
+<script>
+
+const targetDate = new Date("2026-03-10 12:00:00").getTime();
+
+const updateCountdown = () => {
+
+  const now = new Date().getTime();
+  const distance = targetDate - now;
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  document.getElementById("days").innerText = days;
+  document.getElementById("hours").innerText = hours;
+  document.getElementById("minutes").innerText = minutes;
+  document.getElementById("seconds").innerText = seconds;
+
+};
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+</script>
+
 </body>
 </html>
