@@ -5,71 +5,69 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <style>
-
 body{
-margin:0;
-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-background:#000;
-color:white;
-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial;
-text-align:center;
-overflow:hidden;
+  margin:0;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#000;
+  color:white;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial;
+  text-align:center;
+  overflow:hidden;
 }
 
 .glow{
-position:absolute;
-width:900px;
-height:900px;
-background:radial-gradient(circle,#2563eb 0%,transparent 70%);
-filter:blur(140px);
-opacity:0.6;
+  position:absolute;
+  width:900px;
+  height:900px;
+  background:radial-gradient(circle,#2563eb 0%,transparent 70%);
+  filter:blur(140px);
+  opacity:0.6;
 }
 
 .container{
-position:relative;
-z-index:2;
+  position:relative;
+  z-index:2;
 }
 
 h1{
-font-weight:600;
-font-size:34px;
-letter-spacing:0.5px;
-margin-bottom:50px;
+  font-weight:600;
+  font-size:34px;
+  letter-spacing:0.5px;
+  margin-bottom:50px;
 }
 
 .timer{
-display:flex;
-gap:40px;
-justify-content:center;
-flex-wrap:wrap;
+  display:flex;
+  gap:40px;
+  justify-content:center;
+  flex-wrap:wrap;
 }
 
 .unit{
-text-align:center;
+  text-align:center;
 }
 
 .number{
-font-size:72px;
-font-weight:700;
-letter-spacing:2px;
+  font-size:72px;
+  font-weight:700;
+  letter-spacing:2px;
 }
 
 .label{
-font-size:12px;
-letter-spacing:2px;
-opacity:0.6;
-margin-top:6px;
+  font-size:12px;
+  letter-spacing:2px;
+  opacity:0.6;
+  margin-top:6px;
 }
 
 .footer{
-margin-top:50px;
-font-size:13px;
-opacity:0.5;
+  margin-top:50px;
+  font-size:13px;
+  opacity:0.5;
 }
-
 </style>
 </head>
 
@@ -84,23 +82,23 @@ opacity:0.5;
 <div class="timer">
 
 <div class="unit">
-<div id="days" class="number">0</div>
-<div class="label">DAYS</div>
+  <div id="days" class="number">0</div>
+  <div class="label">DAYS</div>
 </div>
 
 <div class="unit">
-<div id="hours" class="number">0</div>
-<div class="label">HOURS</div>
+  <div id="hours" class="number">0</div>
+  <div class="label">HOURS</div>
 </div>
 
 <div class="unit">
-<div id="minutes" class="number">0</div>
-<div class="label">MINUTES</div>
+  <div id="minutes" class="number">0</div>
+  <div class="label">MINUTES</div>
 </div>
 
 <div class="unit">
-<div id="seconds" class="number">0</div>
-<div class="label">SECONDS</div>
+  <div id="seconds" class="number">0</div>
+  <div class="label">SECONDS</div>
 </div>
 
 </div>
@@ -112,31 +110,32 @@ April 30 • Singapore Time
 </div>
 
 <script>
+// Using numeric month to avoid parsing issues
+// Months start at 0 in JS: 0=Jan, 3=Apr
+const targetDate = new Date(2026, 3, 30, 0, 0, 0).getTime();
 
-const targetDate = new Date("April 30, 2026 00:00:00 GMT+08:00").getTime();
+function updateCountdown() {
+  const now = new Date().getTime();
+  const distance = targetDate - now;
 
-function updateCountdown(){
+  if(distance < 0){
+    document.querySelector(".container").innerHTML =
+      "<h1>🎉 The Trip Starts Now!</h1>";
+    return;
+  }
 
-const now = new Date().getTime();
-const distance = targetDate - now;
+  const days = Math.floor(distance / (1000*60*60*24));
+  const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+  const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+  const seconds = Math.floor((distance % (1000*60)) / 1000);
 
-const days = Math.floor(distance/(1000606024));
-const hours = Math.floor((distance%(1000606024))/(10006060));
-const minutes = Math.floor((distance%(10006060))/(100060));
-const seconds = Math.floor((distance%(100060))/1000);
-
-document.getElementById("days").innerText = days;
-document.getElementById("hours").innerText = hours;
-document.getElementById("minutes").innerText = minutes;
-document.getElementById("seconds").innerText = seconds;
-
-if(distance < 0){
-document.querySelector(".container").innerHTML =
-"<h1>🎉 The Trip Starts Now!</h1>";
+  document.getElementById("days").innerText = days;
+  document.getElementById("hours").innerText = hours;
+  document.getElementById("minutes").innerText = minutes;
+  document.getElementById("seconds").innerText = seconds;
 }
 
-}
-
+// update every second
 setInterval(updateCountdown,1000);
 updateCountdown();
 
